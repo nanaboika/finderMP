@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ориентир — помощник по поиску работы</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+                    },
+                    colors: {
+                        graphite: {
+                            50: "#f7f8f8",
+                            100: "#eff1f1",
+                            200: "#e2e5e6",
+                            300: "#cbd0d2",
+                            400: "#9ca3a7",
+                            500: "#6b7378",
+                            600: "#51585c",
+                            700: "#3d4245",
+                            800: "#282c2e",
+                            900: "#171a1c"
+                        },
+                        sage: {
+                            50: "#f3f6f4",
+                            100: "#e3ebe6",
+                            200: "#c8d7ce",
+                            300: "#a3bca9",
+                            400: "#789b82",
+                            500: "#587e64",
+                            600: "#45644f"
+                        }
+                    },
+                    boxShadow: {
+                        soft: "0 8px 30px -12px rgba(23, 26, 28, 0.08)",
+                        btn: "0 4px 12px -2px rgba(69, 100, 79, 0.25)"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #f7f8f8;
+            color: #171a1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ВЕРХНЯЯ ШАПКА -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-graphite-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Логотип -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-2xl bg-sage-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div class="hidden sm:block leading-tight">
+                    <div class="text-sm font-semibold text-graphite-900">Ориентир</div>
+                    <div class="text-[11px] text-graphite-500">поиск работы без хаоса</div>
+                </div>
+            </div>
+
+            <!-- Навигация -->
+            <nav class="flex items-center bg-graphite-100 p-1 rounded-2xl overflow-x-auto no-scrollbar max-w-full" id="main-nav">
+                <button type="button" data-tab="resume" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white text-graphite-900 shadow-sm">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Резюме</span>
+                </button>
+                <button type="button" data-tab="cover" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Письмо</span>
+                </button>
+                <button type="button" data-tab="interview" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>Интервью</span>
+                </button>
+                <button type="button" data-tab="career" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Сильные стороны</span>
+                </button>
+                <button type="button" data-tab="search" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    <span>Поиск</span>
+                </button>
+                <button type="button" data-tab="telegram" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Telegram</span>
+                </button>
+            </nav>
+
+            <!-- Кнопка аккаунта -->
+            <button type="button" id="btn-open-auth" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-graphite-200 hover:border-sage-400 text-xs sm:text-sm font-medium text-graphite-800 transition-all shadow-sm shrink-0">
+                <i data-lucide="user" class="w-4 h-4 text-sage-600"></i>
+                <span id="auth-btn-label" class="max-w-[90px] truncate">Войти</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- 1. ВКЛАДКА: РЕЗЮМЕ -->
+        <section id="tab-resume" class="tab-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Конструктор резюме для hh.ru</h1>
+                    <p class="text-sm text-graphite-500 mt-1">Заполняйте поля с подсказками или вставьте готовый текст резюме для авторазбора.</p>
+                </div>
+                <button type="button" id="btn-clear-resume" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-graphite-200 hover:bg-graphite-100 text-xs font-medium text-graphite-700 transition-colors self-start sm:self-auto">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    Очистить поля
+                </button>
+            </div>
+
+            <!-- Импорт текстом -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-input" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-graphite-900">Быстро заполнить из готового резюме</h2>
+                            <p class="text-xs text-graphite-500">Скопируйте текст со страницы резюме (Ctrl+A, Ctrl+C) и вставьте сюда.</p>
+                        </div>
+                    </div>
+                    <span id="hh-parse-loading" class="hidden text-xs font-medium text-sage-600">Разбираю...</span>
+                </div>
+                <textarea id="hh-import-text" rows="3" placeholder="Вставьте сюда текст вашего резюме..." class="w-full px-4 py-3 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all resize-none"></textarea>
+                <div class="flex justify-end">
+                    <button type="button" id="btn-parse-hh-text" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-xs font-medium shadow-btn transition-all active:scale-[0.98]">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Разобрать и заполнить поля
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Левая колонка: форма -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Основная информация -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                        <h3 class="text-base font-semibold text-graphite-900">1. Заголовок и контакты</h3>
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100 text-xs text-graphite-700 leading-relaxed">
+                            <strong class="text-graphite-900">Рекомендация:</strong> пишите в «Желаемой должности» ровно то название, которое ищут рекрутеры на hh.ru (например, «Менеджер проектов», а не «Помогу вашему бизнесу»).
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Имя и фамилия</label>
+                                <input type="text" id="res-name" placeholder="Анна Смирнова" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Желаемая должность</label>
+                                <input type="text" id="res-position" placeholder="Проджект-менеджер" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Зарплата (ожидания)</label>
+                                <input type="text" id="res-salary" placeholder="от 120 000 руб." class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Город / формат</label>
+                                <input type="text" id="res-city" placeholder="Москва / Удаленка" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Telegram</label>
+                                <input type="text" id="res-telegram" placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-graphite-500 mb-1">Email</label>
+                                <input type="email" id="res-email" placeholder="anna@mail.ru" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Опыт работы -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-semibold text-graphite-900">2. Опыт работы</h3>
+                            <button type="button" id="btn-add-exp" class="inline-flex items-center gap-1 text-xs font-medium text-sage-600 hover:text-sage-500">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Добавить место
+                            </button>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100 text-xs text-graphite-700 leading-relaxed">
+                            <strong class="text-graphite-900">Рекомендация:</strong> описывайте не просто обязанности, а результат в цифрах. Формула: что сделал + какой инструмент + к какому результату это привело.
+                        </div>
+                        <div id="exp-list" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Навыки -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                        <h3 class="text-base font-semibold text-graphite-900">3. Ключевые навыки</h3>
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100 text-xs text-graphite-700 leading-relaxed">
+                            <strong class="text-graphite-900">Рекомендация:</strong> добавьте 6-12 конкретных навыков и программ из интересующих вакансий. Алгоритмы hh.ru ранжируют резюме именно по ним.
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="skill-input" placeholder="Например: Excel, Jira, Переговоры" class="flex-1 px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all">
+                            <button type="button" id="btn-add-skill" class="px-4 py-2.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-white text-xs font-medium transition-colors">Добавить</button>
+                        </div>
+                        <div id="skills-tags" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- О себе -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                        <h3 class="text-base font-semibold text-graphite-900">4. О себе</h3>
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-100 text-xs text-graphite-700 leading-relaxed">
+                            <strong class="text-graphite-900">Рекомендация:</strong> 3-4 живых предложения: ваша сильная сторона, рабочий принцип и какие задачи ищете. Без штампов про «стрессоустойчивость и дружный коллектив».
+                        </div>
+                        <textarea id="res-about" rows="4" placeholder="Специализируюсь на... Умею... Ищу команду, где ценят..." class="w-full px-4 py-2.5 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Сохранение -->
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-graphite-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p id="save-account-hint" class="text-xs text-graphite-500">Войдите по логину и паролю, чтобы сохранить резюме под своим аккаунтом.</p>
+                        <button type="button" id="btn-save-resume" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium shadow-btn transition-all active:scale-[0.98] shrink-0">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Сохранить резюме
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: предпросмотр -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+                    <div class="bg-white rounded-3xl p-6 shadow-soft border border-graphite-200/70 space-y-5">
+                        <div class="flex items-center justify-between border-b border-graphite-100 pb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-graphite-400">Предпросмотр для hh.ru</span>
+                            <button type="button" id="btn-copy-resume" class="inline-flex items-center gap-1.5 text-xs font-medium text-sage-600 hover:text-sage-500">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копировать всё
+                            </button>
+                        </div>
+                        <div id="resume-preview" class="space-y-4 text-sm text-graphite-800"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ВКЛАДКА: СОПРОВОДИТЕЛЬНОЕ ПИСЬМО -->
+        <section id="tab-cover" class="tab-panel hidden space-y-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Живое сопроводительное письмо</h1>
+                <p class="text-sm text-graphite-500 mt-1">Вставьте вакансию, и сервис соберет цепляющий отклик без шаблонов «меня заинтересовала ваша вакансия».</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1.5">Текст вакансии</label>
+                        <textarea id="cover-vacancy" rows="7" placeholder="Вставьте описание вакансии, задачи и требования..." class="w-full px-4 py-3 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1.5">Ваш релевантный опыт (необязательно)</label>
+                        <textarea id="cover-experience" rows="4" placeholder="Например: запускал рекламные кампании, вывел проект на +30% заявок, вел 5 клиентов одновременно..." class="w-full px-4 py-3 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm transition-all resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1.5">Тон письма</label>
+                        <div class="flex flex-wrap gap-2" id="cover-tones">
+                            <button type="button" data-tone="живой и уверенный" class="tone-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all">Живой и уверенный</button>
+                            <button type="button" data-tone="короткий для Telegram" class="tone-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all">Короткий для Telegram</button>
+                            <button type="button" data-tone="деловой и структурный" class="tone-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all">Деловой</button>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-generate-cover" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium shadow-btn transition-all active:scale-[0.98]">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Написать цепляющее письмо</span>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-graphite-200/70 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-graphite-900">Готовый текст отклика</h3>
+                        <div class="flex items-center gap-3">
+                            <span id="cover-loading" class="hidden text-xs font-medium text-sage-600">Пишу...</span>
+                            <button type="button" id="btn-copy-cover" class="inline-flex items-center gap-1.5 text-xs font-medium text-sage-600 hover:text-sage-500">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копировать
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="cover-output" rows="13" placeholder="Здесь появится готовое сопроводительное письмо..." class="w-full px-4 py-3 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm leading-relaxed transition-all resize-none"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ВКЛАДКА: ИНТЕРВЬЮ -->
+        <section id="tab-interview" class="tab-panel hidden space-y-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Подготовка к собеседованию</h1>
+                <p class="text-sm text-graphite-500 mt-1">Потренируйтесь отвечать на вопросы и получите бережную обратную связь.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-soft border border-graphite-200/70 space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1">На какую позицию идете</label>
+                        <input type="text" id="int-position" placeholder="Например: Менеджер по работе с клиентами" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1.5">Тип встречи</label>
+                        <div class="flex flex-col gap-2">
+                            <button type="button" data-int-type="hr" class="int-type-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all">Скрининг с HR</button>
+                            <button type="button" data-int-type="manager" class="int-type-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all">С руководителем по задачам</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1.5">Уровень опыта</label>
+                        <div class="flex flex-col gap-2">
+                            <button type="button" data-int-level="junior" class="int-level-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all">Начинающий (без опыта или до года)</button>
+                            <button type="button" data-int-level="experienced" class="int-level-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all">Опытный (от 1 года и выше)</button>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-start-interview" class="w-full px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium shadow-btn transition-all">
+                        Начать тренировку
+                    </button>
+                </div>
+
+                <div class="lg:col-span-8 bg-white rounded-3xl p-5 shadow-soft border border-graphite-200/70 flex flex-col h-[480px]">
+                    <div id="int-chat" class="flex-1 overflow-y-auto space-y-3 pr-1 mb-4">
+                        <div class="text-sm text-graphite-500 text-center py-12">Нажмите «Начать тренировку», чтобы получить первый вопрос.</div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-graphite-500 mb-2 px-1">
+                        <span id="int-progress">Вопрос 0 из 10</span>
+                        <span id="voice-status" class="hidden text-red-500 font-medium">Запись... говорите</span>
+                    </div>
+                    <div class="flex gap-2 border-t border-graphite-100 pt-3">
+                        <button type="button" id="btn-voice-int" title="Голосовой ввод" class="px-3.5 py-2.5 rounded-xl bg-graphite-100 hover:bg-graphite-200 text-graphite-700 transition-colors flex items-center justify-center shrink-0">
+                            <i data-lucide="mic" class="w-4 h-4"></i>
+                        </button>
+                        <input type="text" id="int-input" placeholder="Напишите или надиктуйте ваш ответ..." class="flex-1 px-4 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                        <button type="button" id="btn-send-int" class="px-5 py-2.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-white text-sm font-medium transition-colors shrink-0">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ВКЛАДКА: СИЛЬНЫЕ СТОРОНЫ -->
+        <section id="tab-career" class="tab-panel hidden space-y-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Сильные стороны и зоны роста</h1>
+                <p class="text-sm text-graphite-500 mt-1">Без навязывания конкретных профессий: ответьте на 4 коротких вопроса, чтобы увидеть свои опоры в работе.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-soft border border-graphite-200/70 space-y-5 max-w-3xl">
+                <div>
+                    <label class="block text-sm font-medium text-graphite-900 mb-1.5">1. Какие задачи дают вам энергию, а не забирают ее?</label>
+                    <textarea id="car-q1" rows="2" placeholder="Например: наводить порядок в хаосе, общаться с людьми, придумывать идеи..." class="w-full px-4 py-2.5 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-graphite-900 mb-1.5">2. За чем к вам чаще всего обращаются коллеги или друзья?</label>
+                    <textarea id="car-q2" rows="2" placeholder="Например: объяснить сложное простыми словами, договориться, найти ошибку..." class="w-full px-4 py-2.5 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-graphite-900 mb-1.5">3. Что в прошлых задачах раздражало больше всего?</label>
+                    <textarea id="car-q3" rows="2" placeholder="Например: отсутствие понятных правил, рутина, микроменеджмент..." class="w-full px-4 py-2.5 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-graphite-900 mb-1.5">4. В каком темпе и формате вам работается лучше всего?</label>
+                    <textarea id="car-q4" rows="2" placeholder="Например: спокойно в одиночку или в динамичной команде с созвонами..." class="w-full px-4 py-2.5 rounded-2xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <button type="button" id="btn-analyze-career" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium shadow-btn transition-all">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Разобрать мои ответы
+                </button>
+                <div id="career-result" class="hidden pt-4 border-t border-graphite-100 text-sm text-graphite-800 leading-relaxed whitespace-pre-line"></div>
+            </div>
+        </section>
+
+        <!-- 5. ВКЛАДКА: ПОИСК ВАКАНСИЙ -->
+        <section id="tab-search" class="tab-panel hidden space-y-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Конструктор поиска вакансий</h1>
+                <p class="text-sm text-graphite-500 mt-1">Задайте параметры один раз и открывайте готовую выдачу на трех площадках сразу.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-soft border border-graphite-200/70 space-y-5 max-w-3xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1">Ключевые слова / должность</label>
+                        <input type="text" id="srch-query" placeholder="Например: менеджер маркетплейсов" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1">Город (необязательно)</label>
+                        <input type="text" id="srch-city" placeholder="Москва" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    </div>
+                </div>
+                <label class="inline-flex items-center gap-2 text-sm text-graphite-700 cursor-pointer">
+                    <input type="checkbox" id="srch-remote" class="rounded text-sage-600 focus:ring-sage-500" checked>
+                    <span>Искать удаленную работу</span>
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <a id="link-hh" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-graphite-900 hover:bg-graphite-800 text-white text-sm font-medium transition-colors">
+                        <span>Открыть hh.ru</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <a id="link-habr" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium transition-colors">
+                        <span>Хабр Карьера</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <a id="link-sj" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-graphite-100 hover:bg-graphite-200 text-graphite-900 text-sm font-medium transition-colors">
+                        <span>SuperJob</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ВКЛАДКА: ЛЕНТА ИЗ TELEGRAM -->
+        <section id="tab-telegram" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-graphite-900">Вакансии из Telegram</h1>
+                    <p class="text-sm text-graphite-500 mt-1">Только реальные каналы и настоящие ссылки на сообщения — без демо-примеров.</p>
+                </div>
+                <button type="button" id="btn-enable-notif" class="px-4 py-2 rounded-xl bg-white border border-graphite-200 hover:border-sage-400 text-xs font-medium text-graphite-800 transition-colors self-start sm:self-auto">
+                    Включить уведомления
+                </button>
+            </div>
+
+            <!-- Популярные каналы и ручное добавление -->
+            <div class="bg-white rounded-3xl p-5 shadow-soft border border-graphite-200/70 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1">Ключевые слова для фильтра (через запятую)</label>
+                        <input type="text" id="tg-keywords" placeholder="удаленка, менеджер, wildberries" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-graphite-500 mb-1">Добавить свой канал вручную</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="tg-add-channel-input" placeholder="@channel или https://t.me/channel" class="flex-1 px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                            <button type="button" id="btn-add-channel" class="px-4 py-2.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-white text-xs font-medium transition-colors shrink-0">
+                                Добавить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-xs font-medium text-graphite-500 mb-2">Ваши выбранные каналы (нажмите, чтобы открыть или удалить):</div>
+                    <div id="tg-channels-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-3 border-t border-graphite-100">
+                    <div class="text-xs font-medium text-graphite-500 mb-2">Популярные проверенные каналы (нажмите «+», чтобы добавить в свой список):</div>
+                    <div id="tg-popular-channels" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-graphite-500 pt-1">
+                    <span>Статус уведомлений: <span id="notif-status" class="font-medium text-graphite-700">проверка...</span></span>
+                    <button type="button" id="btn-search-tg" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-xs font-medium shadow-btn transition-colors">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        Искать вакансии в Telegram
+                    </button>
+                </div>
+            </div>
+
+            <!-- Добавление реальной вакансии по прямой ссылке -->
+            <div class="bg-white rounded-3xl p-5 shadow-soft border border-graphite-200/70 space-y-3">
+                <div>
+                    <h3 class="text-sm font-semibold text-graphite-900">Добавить реальную вакансию из Telegram (для проверки и отклика)</h3>
+                    <p class="text-xs text-graphite-500 mt-0.5">Вставьте прямую ссылку на сообщение (<code class="bg-graphite-100 px-1 rounded">https://t.me/channel/12345</code>) и текст вакансии — она сохранится с проверкой на мошенничество.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                    <input type="url" id="tg-real-url" placeholder="Прямая ссылка на пост, например https://t.me/normrabota/12345" class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    <textarea id="tg-real-text" rows="2" placeholder="Скопируйте сюда текст вакансии из поста..." class="w-full px-3.5 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" id="btn-add-real-tg" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-xs font-medium shadow-btn transition-colors">
+                        Сохранить и проверить вакансию
+                    </button>
+                </div>
+            </div>
+
+            <div id="tg-feed" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-graphite-900/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-graphite-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-graphite-100 flex items-center justify-between">
+                <h3 class="text-base font-semibold text-graphite-900" id="auth-modal-title">Вход в аккаунт</h3>
+                <button type="button" id="btn-close-auth" class="w-8 h-8 rounded-xl bg-graphite-100 hover:bg-graphite-200 text-graphite-700 flex items-center justify-center">&times;</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div id="auth-logged-in" class="hidden space-y-4">
+                    <p class="text-sm text-graphite-700 bg-sage-50 p-4 rounded-2xl border border-sage-100">
+                        Вы вошли как <strong id="auth-current-name" class="text-sage-600"></strong>. Все данные сохраняются в этом браузере под вашим логином.
+                    </p>
+                    <button type="button" id="btn-logout" class="w-full py-2.5 rounded-xl bg-graphite-100 hover:bg-graphite-200 text-sm font-medium text-graphite-800">Выйти</button>
+                </div>
+                <form id="auth-form" class="space-y-4">
+                    <p class="text-xs text-graphite-500">Введите логин и пароль. Если аккаунта еще нет, он создастся автоматически.</p>
+                    <input type="text" id="auth-login" required placeholder="Логин (минимум 2 символа)" class="w-full px-4 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    <input type="password" id="auth-pass" required placeholder="Пароль (минимум 4 символа)" class="w-full px-4 py-2.5 rounded-xl bg-graphite-100/70 border border-transparent focus:border-sage-400 focus:bg-white focus:outline-none text-sm">
+                    <div id="auth-err" class="hidden text-xs text-red-600 font-medium"></div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-sage-600 hover:bg-sage-500 text-white text-sm font-medium shadow-btn">Войти и сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ TOAST -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-2xl bg-graphite-900 text-white text-xs font-medium shadow-lg"></div>
+
+    <footer class="py-6 text-center text-xs text-graphite-400">
+        Ориентир. Ваши данные сохраняются локально в браузере.
+    </footer>
+
+    <script>
+        const USERS_KEY = "orientir_clean_users_v1";
+        const CUR_USER_KEY = "orientir_clean_cur_user_v1";
+        const DATA_PREFIX = "orientir_clean_data_v1_";
+
+        let currentUser = localStorage.getItem(CUR_USER_KEY) || null;
+
+        const defaultState = {
+            activeTab: "resume",
+            resume: {
+                name: "", position: "", salary: "", city: "", telegram: "", email: "", about: "",
+                skills: [],
+                experiences: [{ id: 1, company: "", period: "", duties: "" }]
+            },
+            cover: { vacancy: "", experience: "", tone: "живой и уверенный", output: "" },
+            interview: { position: "", type: "hr", level: "experienced", messages: [] },
+            search: { query: "", city: "", remote: true },
+            telegram: { keywords: "удаленка, менеджер", channels: "@distantsiya, @normrabota", items: [] }
+        };
+
+        let state = JSON.parse(JSON.stringify(defaultState));
+
+        function storageKey() {
+            return DATA_PREFIX + (currentUser || "guest");
+        }
+
+        function saveState() {
+            try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(storageKey());
+                if (!raw) { state = JSON.parse(JSON.stringify(defaultState)); return; }
+                const s = JSON.parse(raw);
+                state = {
+                    ...JSON.parse(JSON.stringify(defaultState)),
+                    ...s,
+                    resume: { ...defaultState.resume, ...(s.resume || {}) },
+                    cover: { ...defaultState.cover, ...(s.cover || {}) },
+                    interview: { ...defaultState.interview, ...(s.interview || {}) },
+                    search: { ...defaultState.search, ...(s.search || {}) },
+                    telegram: { ...defaultState.telegram, ...(s.telegram || {}) }
+                };
+            } catch (e) {
+                state = JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        function cleanDashes(text) {
+            return (text || "").replace(/\s*[—–]\s*/g, ", ");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+        }
+
+        function copyText(text, msg = "Скопировано") {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); showToast(msg); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function callGemini(prompt, systemInstruction = "") {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
+                })
+            });
+            if (!res.ok) throw new Error("API error");
+            const data = await res.json();
+            return cleanDashes((data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim());
+        }
+
+        // НАВИГАЦИЯ
+        function switchTab(tab) {
+            state.activeTab = tab;
+            saveState();
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+            document.getElementById("tab-" + tab)?.classList.remove("hidden");
+            document.querySelectorAll(".nav-btn").forEach(b => {
+                const active = b.dataset.tab === tab;
+                b.className = active
+                    ? "nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white text-graphite-900 shadow-sm"
+                    : "nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-graphite-500 hover:text-graphite-900";
+            });
+        }
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // АВТОРИЗАЦИЯ
+        function updateAuthUI() {
+            const lbl = document.getElementById("auth-btn-label");
+            const hint = document.getElementById("save-account-hint");
+            const loggedIn = document.getElementById("auth-logged-in");
+            const form = document.getElementById("auth-form");
+            if (currentUser) {
+                lbl.textContent = currentUser;
+                hint.textContent = `Данные сохраняются в аккаунт «${currentUser}».`;
+                document.getElementById("auth-current-name").textContent = currentUser;
+                loggedIn.classList.remove("hidden");
+                form.classList.add("hidden");
+            } else {
+                lbl.textContent = "Войти";
+                hint.textContent = "Войдите по логину и паролю, чтобы сохранить резюме под своим аккаунтом.";
+                loggedIn.classList.add("hidden");
+                form.classList.remove("hidden");
+            }
+        }
+        const openAuth = () => { updateAuthUI(); document.getElementById("auth-modal").classList.replace("hidden", "flex"); };
+        const closeAuth = () => { document.getElementById("auth-modal").classList.replace("flex", "hidden"); document.getElementById("auth-err").classList.add("hidden"); };
+        document.getElementById("btn-open-auth").addEventListener("click", openAuth);
+        document.getElementById("btn-close-auth").addEventListener("click", closeAuth);
+
+        document.getElementById("auth-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const login = document.getElementById("auth-login").value.trim().toLowerCase();
+            const pass = document.getElementById("auth-pass").value;
+            const err = document.getElementById("auth-err");
+            if (login.length < 2 || pass.length < 4) {
+                err.textContent = "Логин от 2 символов, пароль от 4.";
+                err.classList.remove("hidden");
+                return;
+            }
+            const users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+            if (users[login] && users[login] !== pass) {
+                err.textContent = "Неверный пароль.";
+                err.classList.remove("hidden");
+                return;
+            }
+            const isNew = !users[login];
+            const snap = JSON.parse(JSON.stringify(state));
+            if (isNew) { users[login] = pass; localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+            currentUser = login;
+            localStorage.setItem(CUR_USER_KEY, login);
+            if (isNew) { state = snap; saveState(); } else { loadState(); }
+            syncAll();
+            updateAuthUI();
+            closeAuth();
+            showToast(isNew ? "Аккаунт создан, данные сохранены" : "С возвращением, " + login);
+        });
+
+        document.getElementById("btn-logout").addEventListener("click", () => {
+            currentUser = null;
+            localStorage.removeItem(CUR_USER_KEY);
+            loadState();
+            syncAll();
+            updateAuthUI();
+            closeAuth();
+            showToast("Вы вышли из аккаунта");
+        });
+
+        // РЕЗЮМЕ
+        function renderExperiences() {
+            const box = document.getElementById("exp-list");
+            box.innerHTML = "";
+            state.resume.experiences.forEach((exp, idx) => {
+                const div = document.createElement("div");
+                div.className = "p-4 rounded-2xl bg-graphite-50 border border-graphite-200/60 space-y-2.5";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-graphite-600">Место работы ${idx + 1}</span>
+                        ${state.resume.experiences.length > 1 ? `<button type="button" data-del="${exp.id}" class="text-xs text-red-500 hover:text-red-700">Удалить</button>` : ""}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" placeholder="Компания и должность" value="${exp.company || ""}" data-id="${exp.id}" data-f="company" class="exp-inp px-3 py-2 rounded-xl bg-white border border-graphite-200/70 text-sm focus:outline-none focus:border-sage-400">
+                        <input type="text" placeholder="Период (напр. 2023-2026)" value="${exp.period || ""}" data-id="${exp.id}" data-f="period" class="exp-inp px-3 py-2 rounded-xl bg-white border border-graphite-200/70 text-sm focus:outline-none focus:border-sage-400">
+                    </div>
+                    <textarea rows="2" placeholder="Обязанности и результаты в цифрах..." data-id="${exp.id}" data-f="duties" class="exp-inp w-full px-3 py-2 rounded-xl bg-white border border-graphite-200/70 text-sm focus:outline-none focus:border-sage-400 resize-none">${exp.duties || ""}</textarea>
+                `;
+                box.appendChild(div);
+            });
+            box.querySelectorAll(".exp-inp").forEach(el => {
+                el.addEventListener("input", () => {
+                    const item = state.resume.experiences.find(x => String(x.id) === el.dataset.id);
+                    if (item) { item[el.dataset.f] = el.value; saveState(); renderResumePreview(); }
+                });
+            });
+            box.querySelectorAll("[data-del]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.resume.experiences = state.resume.experiences.filter(x => String(x.id) !== btn.dataset.del);
+                    saveState(); renderExperiences(); renderResumePreview();
+                });
+            });
+        }
+
+        function renderSkills() {
+            const box = document.getElementById("skills-tags");
+            box.innerHTML = "";
+            state.resume.skills.forEach((sk, i) => {
+                const tag = document.createElement("span");
+                tag.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sage-50 border border-sage-200 text-xs font-medium text-sage-700";
+                tag.innerHTML = `${sk} <button type="button" class="hover:text-red-600">&times;</button>`;
+                tag.querySelector("button").addEventListener("click", () => {
+                    state.resume.skills.splice(i, 1); saveState(); renderSkills(); renderResumePreview();
+                });
+                box.appendChild(tag);
+            });
+        }
+
+        function renderResumePreview() {
+            const r = state.resume;
+            const contacts = [r.city, r.telegram, r.email].filter(Boolean).join(" • ");
+            const expHtml = r.experiences.filter(e => e.company || e.duties).map(e => `
+                <div class="pt-2">
+                    <div class="font-semibold text-graphite-900">${e.company || "Компания"} <span class="font-normal text-graphite-400 text-xs">${e.period || ""}</span></div>
+                    <div class="text-xs text-graphite-600 whitespace-pre-line mt-0.5">${e.duties || ""}</div>
+                </div>
+            `).join("");
+            document.getElementById("resume-preview").innerHTML = `
+                <div>
+                    <div class="text-lg font-semibold text-graphite-900">${r.name || "Имя и фамилия"}</div>
+                    <div class="text-sm font-medium text-sage-600">${r.position || "Желаемая должность"} ${r.salary ? "• " + r.salary : ""}</div>
+                    ${contacts ? `<div class="text-xs text-graphite-500 mt-1">${contacts}</div>` : ""}
+                </div>
+                ${expHtml ? `<div class="border-t border-graphite-100 pt-3"><div class="text-xs font-semibold text-graphite-400 uppercase">Опыт</div>${expHtml}</div>` : ""}
+                ${r.skills.length ? `<div class="border-t border-graphite-100 pt-3"><div class="text-xs font-semibold text-graphite-400 uppercase mb-1.5">Навыки</div><div class="text-xs text-graphite-700">${r.skills.join(", ")}</div></div>` : ""}
+                ${r.about ? `<div class="border-t border-graphite-100 pt-3"><div class="text-xs font-semibold text-graphite-400 uppercase mb-1">О себе</div><div class="text-xs text-graphite-700 whitespace-pre-line">${r.about}</div></div>` : ""}
+            `;
+        }
+
+        ["name","position","salary","city","telegram","email","about"].forEach(f => {
+            document.getElementById("res-" + f).addEventListener("input", e => {
+                state.resume[f] = e.target.value; saveState(); renderResumePreview();
+            });
+        });
+
+        document.getElementById("btn-add-exp").addEventListener("click", () => {
+            state.resume.experiences.push({ id: Date.now(), company: "", period: "", duties: "" });
+            saveState(); renderExperiences();
+        });
+
+        document.getElementById("btn-add-skill").addEventListener("click", () => {
+            const inp = document.getElementById("skill-input");
+            const val = inp.value.trim();
+            if (!val) return;
+            val.split(",").map(s => s.trim()).filter(Boolean).forEach(s => {
+                if (!state.resume.skills.includes(s)) state.resume.skills.push(s);
+            });
+            inp.value = ""; saveState(); renderSkills(); renderResumePreview();
+        });
+
+        document.getElementById("btn-copy-resume").addEventListener("click", () => {
+            const r = state.resume;
+            const txt = [
+                `${r.name} | ${r.position} ${r.salary}`,
+                `Контакты: ${[r.city, r.telegram, r.email].filter(Boolean).join(", ")}`,
+                "",
+                "Опыт работы:",
+                ...r.experiences.map(e => `- ${e.company} (${e.period})\n${e.duties}`),
+                "",
+                `Навыки: ${r.skills.join(", ")}`,
+                "",
+                `О себе:\n${r.about}`
+            ].join("\n").trim();
+            copyText(txt, "Резюме скопировано");
+        });
+
+        document.getElementById("btn-clear-resume").addEventListener("click", () => {
+            state.resume = JSON.parse(JSON.stringify(defaultState.resume));
+            saveState(); syncAll(); showToast("Поля очищены");
+        });
+
+        document.getElementById("btn-save-resume").addEventListener("click", () => {
+            if (!currentUser) { openAuth(); showToast("Войдите, чтобы сохранить резюме"); return; }
+            saveState(); showToast(`Резюме сохранено в аккаунт «${currentUser}»`);
+        });
+
+        document.getElementById("btn-parse-hh-text").addEventListener("click", async () => {
+            const raw = document.getElementById("hh-import-text").value.trim();
+            if (!raw) { showToast("Вставьте текст резюме"); return; }
+            const loading = document.getElementById("hh-parse-loading");
+            loading.classList.remove("hidden");
+            try {
+                const reply = await callGemini(`Верни строго JSON {"name":"","position":"","salary":"","city":"","telegram":"","email":"","about":"","skills":[]} по тексту:\n${raw}`, "Ты парсер резюме.");
+                const m = reply.match(/\{[\s\S]*\}/);
+                if (m) {
+                    const p = JSON.parse(m[0]);
+                    ["name","position","salary","city","telegram","email","about"].forEach(k => { if (p[k]) state.resume[k] = p[k]; });
+                    if (Array.isArray(p.skills) && p.skills.length) state.resume.skills = p.skills;
+                    saveState(); syncAll(); showToast("Поля заполнены");
+                }
+            } catch (e) {
+                showToast("Не удалось разобрать автоматически");
+            } finally {
+                loading.classList.add("hidden");
+            }
+        });
+
+        // СОПРОВОДИТЕЛЬНОЕ ПИСЬМО
+        document.querySelectorAll(".tone-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.cover.tone = btn.dataset.tone;
+                saveState();
+                document.querySelectorAll(".tone-btn").forEach(b => {
+                    b.className = b.dataset.tone === state.cover.tone
+                        ? "tone-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all"
+                        : "tone-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all";
+                });
+            });
+        });
+
+        document.getElementById("btn-generate-cover").addEventListener("click", async () => {
+            const vac = document.getElementById("cover-vacancy").value.trim();
+            const exp = document.getElementById("cover-experience").value.trim();
+            if (!vac) { showToast("Вставьте текст вакансии"); return; }
+            state.cover.vacancy = vac; state.cover.experience = exp; saveState();
+            const loading = document.getElementById("cover-loading");
+            loading.classList.remove("hidden");
+            const sys = "Ты карьерный редактор. Пиши живые, цепляющие сопроводительные письма без штампов 'меня заинтересовала ваша вакансия' и 'стрессоустойчивый'. Начни сразу с пользы для задачи компании. Закончи легким предложением созвониться. Не используй длинное тире.";
+            try {
+                const txt = await callGemini(`Тональность: ${state.cover.tone}\nВакансия: ${vac}\nОпыт: ${exp}`, sys);
+                state.cover.output = txt;
+                document.getElementById("cover-output").value = txt;
+                saveState(); showToast("Письмо готово");
+            } catch (e) {
+                const role = state.resume.position || "эту позицию";
+                const fb = `Добрый день! Посмотрел задачи на ${role} и сразу увидел, чем могу быть полезен.\n\n${exp ? "В похожих задачах у меня уже был опыт: " + exp.slice(0, 160) + "." : "Умею быстро вникать в процессы и доводить задачи до измеримого результата."}\n\nБуду рад короткому созвону на 15 минут, чтобы обсудить ваши приоритеты на первый месяц.`;
+                state.cover.output = fb;
+                document.getElementById("cover-output").value = fb;
+                saveState(); showToast("Собран живой шаблон письма");
+            } finally {
+                loading.classList.add("hidden");
+            }
+        });
+        document.getElementById("btn-copy-cover").addEventListener("click", () => copyText(document.getElementById("cover-output").value, "Письмо скопировано"));
+
+        // ИНТЕРВЬЮ
+        const MAX_INT_QUESTIONS = 10;
+        let recognition = null;
+        let isRecording = false;
+
+        function getAskedQuestionsCount() {
+            return state.interview.messages.filter(m => m.role === "ai" && !m.isSummary).length;
+        }
+
+        function updateIntProgress() {
+            const count = getAskedQuestionsCount();
+            const isDone = state.interview.messages.some(m => m.isSummary);
+            const prog = document.getElementById("int-progress");
+            if (prog) {
+                prog.textContent = isDone
+                    ? "Интервью завершено (10 из 10)"
+                    : `Вопрос ${count} из ${MAX_INT_QUESTIONS}`;
+            }
+            const inp = document.getElementById("int-input");
+            const sendBtn = document.getElementById("btn-send-int");
+            const voiceBtn = document.getElementById("btn-voice-int");
+            if (inp && sendBtn && voiceBtn) {
+                inp.disabled = isDone;
+                sendBtn.disabled = isDone;
+                voiceBtn.disabled = isDone;
+                sendBtn.classList.toggle("opacity-50", isDone);
+                voiceBtn.classList.toggle("opacity-50", isDone);
+            }
+        }
+
+        function renderChat() {
+            const box = document.getElementById("int-chat");
+            if (!state.interview.messages.length) {
+                box.innerHTML = `<div class="text-sm text-graphite-500 text-center py-12">Нажмите «Начать тренировку», чтобы получить первый вопрос.</div>`;
+                updateIntProgress();
+                return;
+            }
+            box.innerHTML = state.interview.messages.map(m => `
+                <div class="flex ${m.role === "user" ? "justify-end" : "justify-start"}">
+                    <div class="max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-line ${m.role === "user" ? "bg-sage-600 text-white" : (m.isSummary ? "bg-sage-50 border border-sage-200 text-graphite-900" : "bg-graphite-100 text-graphite-800")}">${m.text}</div>
+                </div>
+            `).join("");
+            box.scrollTop = box.scrollHeight;
+            updateIntProgress();
+        }
+
+        // Голосовой ввод (Web Speech API)
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+        document.getElementById("btn-voice-int").addEventListener("click", () => {
+            if (!SpeechRecognitionAPI) {
+                showToast("Голосовой ввод не поддерживается вашим браузером (попробуйте Chrome)");
+                return;
+            }
+            const voiceBtn = document.getElementById("btn-voice-int");
+            const status = document.getElementById("voice-status");
+            const inp = document.getElementById("int-input");
+
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognitionAPI();
+            recognition.lang = "ru-RU";
+            recognition.interimResults = true;
+            recognition.continuous = false;
+
+            const baseText = inp.value ? inp.value + " " : "";
+
+            recognition.onstart = () => {
+                isRecording = true;
+                voiceBtn.classList.add("bg-red-500", "text-white");
+                voiceBtn.classList.remove("bg-graphite-100", "text-graphite-700");
+                status.classList.remove("hidden");
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                inp.value = baseText + transcript;
+            };
+
+            recognition.onerror = () => {
+                showToast("Не удалось распознать речь");
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                voiceBtn.classList.remove("bg-red-500", "text-white");
+                voiceBtn.classList.add("bg-graphite-100", "text-graphite-700");
+                status.classList.add("hidden");
+            };
+
+            recognition.start();
+        });
+
+        document.querySelectorAll(".int-type-btn").forEach(b => {
+            b.addEventListener("click", () => {
+                state.interview.type = b.dataset.intType; saveState();
+                document.querySelectorAll(".int-type-btn").forEach(x => {
+                    x.className = x.dataset.intType === state.interview.type
+                        ? "int-type-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all"
+                        : "int-type-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all";
+                });
+            });
+        });
+        function updateIntLevelUI() {
+            const lvl = state.interview.level || "experienced";
+            document.querySelectorAll(".int-level-btn").forEach(x => {
+                x.className = x.dataset.intLevel === lvl
+                    ? "int-level-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-sage-600 text-white transition-all"
+                    : "int-level-btn text-left px-3.5 py-2 rounded-xl text-xs font-medium bg-graphite-100 text-graphite-700 hover:bg-graphite-200 transition-all";
+            });
+        }
+        document.querySelectorAll(".int-level-btn").forEach(b => {
+            b.addEventListener("click", () => {
+                state.interview.level = b.dataset.intLevel;
+                saveState();
+                updateIntLevelUI();
+            });
+        });
+        document.getElementById("btn-start-interview").addEventListener("click", () => {
+            state.interview.position = document.getElementById("int-position").value.trim() || "специалиста";
+            const isJunior = state.interview.level === "junior";
+            const isManager = state.interview.type === "manager";
+            let firstQuestion = "";
+            if (isJunior) {
+                firstQuestion = isManager
+                    ? `Отлично, тренируемся на позицию «${state.interview.position}» для начинающего. Расскажите про учебный, личный или тестовый проект, которым вы гордитесь, и как вы подходили к задаче?`
+                    : `Отлично, тренируемся на позицию «${state.interview.position}» для начинающего. Почему вам интересно именно это направление и как вы обычно учитесь новому?`;
+            } else {
+                firstQuestion = isManager
+                    ? `Отлично, тренируемся на позицию «${state.interview.position}» для опытного кандидата. Расскажите о самой сложной рабочей задаче за последний год и к какому измеримому результату вы пришли?`
+                    : `Отлично, тренируемся на позицию «${state.interview.position}» для опытного кандидата. Расскажите коротко о вашем самом сильном рабочем результате за последний год?`;
+            }
+            state.interview.messages = [{ role: "ai", text: firstQuestion }];
+            saveState(); renderChat();
+        });
+        document.getElementById("btn-send-int").addEventListener("click", async () => {
+            const inp = document.getElementById("int-input");
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!state.interview.messages.length) {
+                showToast("Сначала нажмите «Начать тренировку»");
+                return;
+            }
+            inp.value = "";
+            state.interview.messages.push({ role: "user", text: val });
+            renderChat();
+
+            const askedCount = getAskedQuestionsCount();
+            const isJunior = state.interview.level === "junior";
+            const levelText = isJunior
+                ? "начинающий кандидат без большого опыта (задавай вопросы про мотивацию, обучаемость, логику и учебные/pet-проекты)"
+                : "опытный кандидат (задавай вопросы про реальные кейсы, цифры, ответственность, сложные ситуации и влияние на бизнес)";
+
+            // После 10-го ответа формируем итоговые рекомендации
+            if (askedCount >= MAX_INT_QUESTIONS) {
+                const dialog = state.interview.messages
+                    .map(m => `${m.role === "user" ? "Кандидат" : "Интервьюер"}: ${m.text}`)
+                    .join("\n");
+                try {
+                    const summary = await callGemini(
+                        `Интервью на позицию "${state.interview.position}" (${levelText}) завершено (все 10 вопросов).\n\nДиалог:\n${dialog}\n\nДай структурированные и бережные итоговые рекомендации:\n1) Что получилось хорошо (сильные стороны в ответах)\n2) Что стоит усилить (конкретные советы)\n3) Как лучше отвечать на сложные вопросы именно этому кандидату.\nБез длинного тире.`
+                    );
+                    state.interview.messages.push({ role: "ai", text: "Итоговые рекомендации по интервью:\n\n" + summary, isSummary: true });
+                } catch (e) {
+                    state.interview.messages.push({
+                        role: "ai",
+                        isSummary: true,
+                        text: isJunior
+                            ? "Итоговые рекомендации по интервью:\n\n1) Что хорошо: вы прошли все 10 вопросов и показали готовность рассуждать.\n2) Что усилить: чаще приводите конкретные примеры из учебы, стажировок или личных проектов.\n3) Совет: на реальной встрече смело говорите о том, как быстро вы осваиваете новые инструменты."
+                            : "Итоговые рекомендации по интервью:\n\n1) Что хорошо: вы последовательно ответили на все 10 вопросов.\n2) Что усилить: добавляйте больше цифр и конкретных результатов в каждом кейсе (было -> сделал -> стало).\n3) Совет: старайтесь держать ответы в пределах 1.5-2 минут, делая акцент на своей личной роли."
+                    });
+                }
+                saveState(); renderChat();
+                return;
+            }
+
+            try {
+                const reply = await callGemini(`Вопрос ${askedCount} из ${MAX_INT_QUESTIONS}. Кандидат на "${state.interview.position}" (${levelText}) ответил: "${val}". Дай короткую бережную обратную связь (1-2 предложения) и задай следующий вопрос (вопрос ${askedCount + 1}). Без длинного тире.`);
+                state.interview.messages.push({ role: "ai", text: reply });
+            } catch (e) {
+                state.interview.messages.push({
+                    role: "ai",
+                    text: isJunior
+                        ? "Хорошая мысль! Подчеркните, чему именно вы научились в этой ситуации. А что вы будете делать, если столкнетесь с задачей, которую раньше никогда не решали?"
+                        : "Хорошая основа! Попробуйте добавить одну конкретную цифру. А как вы обычно расставляете приоритеты, когда задач слишком много?"
+                });
+            }
+            saveState(); renderChat();
+        });
+
+        // СИЛЬНЫЕ СТОРОНЫ
+        document.getElementById("btn-analyze-career").addEventListener("click", async () => {
+            const q1 = document.getElementById("car-q1").value.trim();
+            const q2 = document.getElementById("car-q2").value.trim();
+            const q3 = document.getElementById("car-q3").value.trim();
+            const q4 = document.getElementById("car-q4").value.trim();
+            const resBox = document.getElementById("career-result");
+            resBox.classList.remove("hidden");
+            resBox.textContent = "Анализирую ответы...";
+            try {
+                const txt = await callGemini(`Ответы человека:\n1) ${q1}\n2) ${q2}\n3) ${q3}\n4) ${q4}\nСделай разбор: 1) Сильные стороны, 2) Зоны роста, 3) Какая рабочая среда подходит. СТРОГО НЕ рекомендуй конкретные профессии. Без длинного тире.`);
+                resBox.textContent = txt;
+            } catch (e) {
+                resBox.textContent = "Ваши сильные стороны проявляются там, где есть понятный смысл задач и возможность влиять на результат. Обратите внимание на зоны роста: фиксируйте границы и договоренности заранее, чтобы не выгорать от чужого хаоса.";
+            }
+        });
+
+        // ПОИСК ВАКАНСИЙ
+        function updateLinks() {
+            const q = document.getElementById("srch-query").value.trim() || "менеджер";
+            const remote = document.getElementById("srch-remote").checked;
+            state.search.query = q; state.search.remote = remote; saveState();
+            document.getElementById("link-hh").href = `https://hh.ru/search/vacancy?text=${encodeURIComponent(q)}${remote ? "&schedule=remote" : ""}`;
+            document.getElementById("link-habr").href = `https://career.habr.com/vacancies?q=${encodeURIComponent(q)}${remote ? "&remote=true" : ""}`;
+            document.getElementById("link-sj").href = `https://www.superjob.ru/vacancy/search/?keywords=${encodeURIComponent(q)}${remote ? "&remote_work_binary=1" : ""}`;
+        }
+        ["srch-query","srch-city","srch-remote"].forEach(id => document.getElementById(id).addEventListener("input", updateLinks));
+
+        // TELEGRAM (ТОЛЬКО РЕАЛЬНЫЕ КАНАЛЫ И ССЫЛКИ)
+        const POPULAR_TG_CHANNELS = [
+            { handle: "@normrabota", title: "Норм работа" },
+            { handle: "@distantsiya", title: "Дистанция (удаленка)" },
+            { handle: "@budujob", title: "Буду (вакансии и стажировки)" },
+            { handle: "@finder_vc", title: "Finder.vc (удаленка)" },
+            { handle: "@habr_career", title: "Хабр Карьера" },
+            { handle: "@wb_rabota", title: "Wildberries работа" },
+            { handle: "@marketplace_job", title: "Маркетплейсы работа" },
+            { handle: "@productjob", title: "Product Job" },
+            { handle: "@design_jobs", title: "Design Jobs" },
+            { handle: "@qa_jobs", title: "QA Jobs" }
+        ];
+
+        function normalizeTgHandle(raw) {
+            const cleaned = (raw || "")
+                .trim()
+                .replace(/^https?:\/\/(www\.)?t\.me\//i, "")
+                .replace(/^@/, "")
+                .split(/[/?#]/)[0]
+                .replace(/[^a-zA-Z0-9_]/g, "");
+            return cleaned ? "@" + cleaned : "";
+        }
+
+        function getUserChannels() {
+            const raw = state.telegram.channels || "";
+            return [...new Set(raw.split(",").map(normalizeTgHandle).filter(Boolean))];
+        }
+
+        function setUserChannels(list) {
+            const unique = [...new Set(list.map(normalizeTgHandle).filter(Boolean))];
+            state.telegram.channels = unique.join(", ");
+            saveState();
+            renderTgChannelsUI();
+        }
+
+        function renderTgChannelsUI() {
+            const listBox = document.getElementById("tg-channels-list");
+            const popBox = document.getElementById("tg-popular-channels");
+            if (!listBox || !popBox) return;
+
+            const userChannels = getUserChannels();
+            if (!userChannels.length) {
+                listBox.innerHTML = `<span class="text-xs text-graphite-400">Пока не добавлено ни одного канала. Выберите из популярных ниже или введите вручную.</span>`;
+            } else {
+                listBox.innerHTML = userChannels.map(ch => {
+                    const handle = ch.replace(/^@/, "");
+                    return `
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage-50 border border-sage-200 text-xs font-medium text-sage-600">
+                            <a href="https://t.me/${handle}" target="_blank" rel="noopener" class="hover:underline">${ch}</a>
+                            <button type="button" data-remove-ch="${ch}" class="text-sage-400 hover:text-red-600 ml-1" title="Удалить канал">&times;</button>
+                        </div>
+                    `;
+                }).join("");
+                listBox.querySelectorAll("[data-remove-ch]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const target = btn.dataset.removeCh;
+                        setUserChannels(userChannels.filter(c => c !== target));
+                    });
+                });
+            }
+
+            popBox.innerHTML = POPULAR_TG_CHANNELS.map(p => {
+                const added = userChannels.includes(p.handle);
+                return `
+                    <button type="button" data-add-pop="${p.handle}" ${added ? "disabled" : ""} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${added ? "bg-graphite-100 text-graphite-400 border-graphite-200 cursor-default" : "bg-white hover:border-sage-400 text-graphite-700 border-graphite-200"}">
+                        <span>${added ? "✓" : "+"}</span>
+                        <span>${p.handle}</span>
+                        <span class="opacity-60">(${p.title})</span>
+                    </button>
+                `;
+            }).join("");
+            popBox.querySelectorAll("[data-add-pop]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    setUserChannels([...getUserChannels(), btn.dataset.addPop]);
+                    showToast(`Канал ${btn.dataset.addPop} добавлен`);
+                });
+            });
+        }
+
+        function checkVacancySafety(text, channel) {
+            const t = (text || "").toLowerCase();
+            const ch = (channel || "").toLowerCase();
+
+            const highRiskSignals = [
+                { re: /(оплата\s+каждый\s+день|ежедневн\w*\s+выплат|от\s*\d{2,3}\s*000\s*в\s*(неделю|день))/i, reason: "подозрительно высокая или ежедневная оплата" },
+                { re: /(без\s+опыта.*(150|200|300)\s*000|легк\w*\s+заработок|2-3\s*часа\s+в\s+день.*(100|150|200))/i, reason: "нереалистичное обещание дохода при минимальной занятости" },
+                { re: /(оплат\w*\s+(взнос|обучени|доступ|материал|комисси)|предоплат\w*|страхов\w*\s+взнос)/i, reason: "упоминание оплаты/взноса до начала работы" },
+                { re: /(крипт|арбитраж|ставк\w*|казино|перевод\w*\s+карт|оформлен\w*\s+карт|дроп)/i, reason: "упоминание серых финансовых схем или карт" },
+                { re: /(только\s+в\s+лс\s+без\s+названи|название\s+компании\s+не\s+раскрыв)/i, reason: "скрыты детали и название работодателя" }
+            ];
+            for (const s of highRiskSignals) {
+                if (s.re.test(t)) {
+                    return {
+                        level: "high",
+                        label: "Осторожно, возможно это мошенники",
+                        reason: s.reason,
+                        badgeClass: "bg-red-50 text-red-700 border-red-200",
+                        dotClass: "bg-red-500"
+                    };
+                }
+            }
+
+            const mediumReasons = [];
+            if (!/(руб|₽|\$|€|оплат|зп|зарплат|доход|выплат|оклад|ставк)/i.test(t)) {
+                mediumReasons.push("не указана оплата");
+            }
+            if (t.length < 75) {
+                mediumReasons.push("слишком короткое описание без деталей");
+            }
+            if (!/(задач|обязанност|требован|нужно|график|проект|команд)/i.test(t)) {
+                mediumReasons.push("не описаны конкретные задачи");
+            }
+            if (mediumReasons.length > 0) {
+                return {
+                    level: "medium",
+                    label: "Средний уровень риска",
+                    reason: mediumReasons.join(", "),
+                    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+                    dotClass: "bg-amber-500"
+                };
+            }
+
+            const trustedChannel = /(distantsiya|normrabota|habr_career|budujob|finder_vc|wb_rabota|productjob|design_jobs|qa_jobs|marketplace_job)/i.test(ch);
+            return {
+                level: "low",
+                label: "Вакансия проверена и рекомендована для отклика",
+                reason: trustedChannel ? "известный канал, понятные задачи и условия" : "понятные задачи, адекватные условия и нет стоп-слов",
+                badgeClass: "bg-sage-50 text-sage-600 border-sage-200",
+                dotClass: "bg-sage-500"
+            };
+        }
+
+        function parseRealTelegramPostUrl(rawUrl) {
+            const match = (rawUrl || "").trim().match(/^https?:\/\/(?:www\.)?t\.me\/([a-zA-Z0-9_]+)\/(\d+)/i);
+            if (!match) return null;
+            return {
+                handle: match[1],
+                channel: "@" + match[1],
+                postId: match[2],
+                url: `https://t.me/${match[1]}/${match[2]}`,
+                appUrl: `tg://resolve?domain=${match[1]}&post=${match[2]}`
+            };
+        }
+
+        function updateNotifStatus() {
+            const el = document.getElementById("notif-status");
+            if (!el) return;
+            if (!("Notification" in window)) el.textContent = "не поддерживаются браузером";
+            else el.textContent = Notification.permission === "granted" ? "включены" : "выключены";
+        }
+        document.getElementById("btn-enable-notif").addEventListener("click", async () => {
+            if ("Notification" in window) { await Notification.requestPermission(); updateNotifStatus(); }
+        });
+        document.getElementById("tg-keywords").addEventListener("input", e => {
+            state.telegram.keywords = e.target.value;
+            saveState();
+        });
+        document.getElementById("btn-search-tg").addEventListener("click", () => {
+            const keywords = (document.getElementById("tg-keywords").value || "").trim();
+            const channels = getUserChannels();
+            if (!channels.length) {
+                showToast("Сначала выберите хотя бы один канал выше");
+                return;
+            }
+            const firstHandle = channels[0].replace(/^@/, "");
+            const firstKw = keywords.split(",")[0]?.trim() || "";
+            const url = firstKw
+                ? `https://t.me/s/${firstHandle}?q=${encodeURIComponent(firstKw)}`
+                : `https://t.me/${firstHandle}`;
+            window.open(url, "_blank", "noopener");
+            showToast(`Открыт поиск в ${channels[0]}${firstKw ? " по запросу «" + firstKw + "»" : ""}`);
+        });
+        document.getElementById("btn-add-channel").addEventListener("click", () => {
+            const inp = document.getElementById("tg-add-channel-input");
+            const handle = normalizeTgHandle(inp.value);
+            if (!handle) { showToast("Введите корректный юзернейм или ссылку на канал"); return; }
+            setUserChannels([...getUserChannels(), handle]);
+            inp.value = "";
+            showToast(`Канал ${handle} добавлен`);
+        });
+        document.getElementById("btn-add-real-tg").addEventListener("click", () => {
+            const urlInp = document.getElementById("tg-real-url");
+            const textInp = document.getElementById("tg-real-text");
+            const parsed = parseRealTelegramPostUrl(urlInp.value);
+            const text = textInp.value.trim();
+            if (!parsed) {
+                showToast("Нужна прямая ссылка на пост вида https://t.me/channel/12345");
+                return;
+            }
+            if (!text) {
+                showToast("Вставьте текст вакансии из поста");
+                return;
+            }
+            state.telegram.items = state.telegram.items.filter(it => it.isReal && it.url);
+            state.telegram.items.unshift({
+                channel: parsed.channel,
+                postId: parsed.postId,
+                url: parsed.url,
+                isReal: true,
+                time: "добавлено сейчас",
+                text: cleanDashes(text)
+            });
+            saveState();
+            renderTgFeed();
+            urlInp.value = "";
+            textInp.value = "";
+            showToast("Реальная вакансия сохранена и проверена");
+        });
+
+        function renderTgFeed() {
+            const box = document.getElementById("tg-feed");
+            // Исключаем любые старые демо-карточки, оставляем только реальные посты с прямой ссылкой
+            const realItems = (state.telegram.items || []).filter(it => it.isReal && it.url && parseRealTelegramPostUrl(it.url));
+            if (realItems.length !== (state.telegram.items || []).length) {
+                state.telegram.items = realItems;
+                saveState();
+            }
+
+            if (!realItems.length) {
+                box.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-sm text-graphite-500 border border-graphite-200/70">Пока нет сохраненных реальных вакансий. Выберите каналы выше, чтобы переходить в них, или вставьте прямую ссылку на пост (<code class="bg-graphite-100 px-1 rounded">t.me/channel/12345</code>) для проверки и адаптации письма.</div>`;
+                return;
+            }
+            box.innerHTML = realItems.map((it, idx) => {
+                const parsed = parseRealTelegramPostUrl(it.url);
+                const safety = checkVacancySafety(it.text, it.channel);
+                return `
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-graphite-200/70 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-graphite-500">
+                        <span class="font-semibold text-sage-600">${it.channel}</span>
+                        <div class="flex items-center gap-3">
+                            <span>${it.time || ""}</span>
+                            <button type="button" data-del-tg="${idx}" class="text-graphite-400 hover:text-red-600">Удалить</button>
+                        </div>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium ${safety.badgeClass}">
+                        <span class="w-2 h-2 rounded-full ${safety.dotClass} shrink-0"></span>
+                        <span>${safety.label}</span>
+                        <span class="font-normal opacity-80">(${safety.reason})</span>
+                    </div>
+                    <p class="text-sm text-graphite-800 leading-relaxed">${it.text}</p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-graphite-100">
+                        <a href="${parsed.appUrl}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-white text-xs font-medium transition-colors">
+                            <span>Пост в приложении TG</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="${parsed.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-graphite-100 hover:bg-graphite-200 text-graphite-800 text-xs font-medium transition-colors">
+                            <span>Веб-версия t.me</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <button type="button" data-use="${encodeURIComponent(it.text)}" class="use-tg text-xs font-medium text-sage-600 hover:underline ml-auto">Адаптировать письмо</button>
+                    </div>
+                </div>
+            `;
+            }).join("");
+            box.querySelectorAll(".use-tg").forEach(b => b.addEventListener("click", () => {
+                document.getElementById("cover-vacancy").value = decodeURIComponent(b.dataset.use);
+                switchTab("cover");
+            }));
+            box.querySelectorAll("[data-del-tg]").forEach(b => b.addEventListener("click", () => {
+                state.telegram.items.splice(Number(b.dataset.delTg), 1);
+                saveState();
+                renderTgFeed();
+            }));
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function syncAll() {
+            ["name","position","salary","city","telegram","email","about"].forEach(f => {
+                const el = document.getElementById("res-" + f);
+                if (el) el.value = state.resume[f] || "";
+            });
+            renderExperiences();
+            renderSkills();
+            renderResumePreview();
+            document.getElementById("cover-vacancy").value = state.cover.vacancy || "";
+            document.getElementById("cover-experience").value = state.cover.experience || "";
+            document.getElementById("cover-output").value = state.cover.output || "";
+            document.getElementById("int-position").value = state.interview.position || "";
+            updateIntLevelUI();
+            renderChat();
+            document.getElementById("srch-query").value = state.search.query || "";
+            document.getElementById("srch-city").value = state.search.city || "";
+            document.getElementById("srch-remote").checked = Boolean(state.search.remote);
+            updateLinks();
+            document.getElementById("tg-keywords").value = state.telegram.keywords || "";
+            renderTgChannelsUI();
+            renderTgFeed();
+            updateNotifStatus();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            updateAuthUI();
+            syncAll();
+            switchTab(state.activeTab || "resume");
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
